@@ -1,4 +1,31 @@
-# hmm-based_isolated_word_recognizer
+# HMM-Based Isolated Word Recognizer
+
+**Speech recognition · Dynamic programming · Python / PyTorch**
+
+An academic implementation of isolated-word recognition that combines acoustic-model phoneme likelihoods with a hidden Markov model (HMM) for sequence scoring, decoding, and transition re-estimation.
+
+```mermaid
+flowchart LR
+  A["WAV audio"] --> B["40-bin log-Mel features"]
+  B --> C["Neural acoustic model"]
+  C --> D["48 phoneme likelihoods"]
+  D --> E["Forward scoring / Viterbi decoding"]
+  E --> F["Word prediction / state sequence"]
+```
+
+### Explore the implementation
+
+- [hmm_based_isolated_word_recognizer.py](hmm_based_isolated_word_recognizer.py): model definition, feature extraction, forward algorithm, Viterbi backtracking and transition update.
+- [requirements.txt](requirements.txt): historical Python dependencies.
+- The repository includes six example word recordings and the original acoustic model and labels.
+
+To reproduce the historical script, use an isolated Python environment with compatible packages and review the model-loading code before executing it. The script runs from the repository root; reproduction and current dependency compatibility have not been verified.
+
+**Original repository:** [bayush11/hmm-based_isolated_word_recognizer](https://github.com/bayush11/hmm-based_isolated_word_recognizer).
+
+---
+
+## Original algorithm notes
 
 This is a HMM Based Isolated Word Recognizer. It contains 3 parts.
 
